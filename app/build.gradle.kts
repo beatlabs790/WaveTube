@@ -25,7 +25,7 @@ android {
         minSdk = 21
         targetSdk = 34
         versionCode = 19
-        versionName = "1.2"
+        versionName = "1.0"
 
         val poTokenGoogleApiKey = (project.findProperty("poTokenGoogleApiKey") as? String)
             ?: rootLocalProperties.getProperty("poTokenGoogleApiKey")
@@ -302,4 +302,7 @@ ksp {
 
 hilt {
     enableTransformForLocalTests = false
+}
+tasks.matching { it.name.startsWith("uploadCrashlytics") }.configureEach {
+    enabled = false
 }
