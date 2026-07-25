@@ -33,7 +33,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Release APK
-        run: ./gradlew assembleRelease -PfirebaseCrashlytics.mappingFileUploadEnabled=false --stacktrace
+        run: ./gradlew assembleRelease -x uploadCrashlyticsMappingFileFossRelease -x uploadCrashlyticsSymbolFileFossRelease --stacktrace
 
       - name: Locate and Rename APK
         run: |
